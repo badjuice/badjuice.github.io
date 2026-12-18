@@ -332,7 +332,7 @@
         (SITE.contacts || []).length > 0 && [
           h('hr'),
           h('p', { class: 'label' }, o.contactHeading || 'Get in touch'),
-          h('div', { class: 'chips' }, SITE.contacts.map((c) => h('a', { class: 'btn-link', ...linkAttrs(c.href) }, c.label))),
+          h('div', { class: 'chips' }, SITE.contacts.map((c) => h('a', { class: 'btn-link', ...linkAttrs(c.href) }, c.icon && h('img', { class: 'pf', src: iconSrc(c.icon), alt: '' }), c.label))),
         ],
         (SITE.skills || []).length > 0 && [
           h('hr'),
@@ -401,6 +401,22 @@
       }
       draw(null);
       return h('div', {}, tabs, grid, h('div', { class: 'status-bar' }, status));
+    },
+
+    music(def, id) {
+      const blocks = listFor(def, id);
+      const count = blocks.reduce((n, b) => n + (b.items || []).length, 0);
+      return h('div', { class: 'music' },
+        blocks.map((b) => [
+          h('p', { class: 'label' }, b.heading),
+          h('div', { class: 'albums' }, (b.items || []).map((a) => h('a', { class: 'album', ...linkAttrs(a.url), title: `${a.title} · ${a.artist}` },
+            h('div', { class: 'art' },
+              h('img', { src: a.art, alt: '', width: 300, height: 300 }),
+              a.platform && h('img', { class: 'badge', src: `images/platforms/${a.platform}.svg`, alt: a.platform })),
+            h('span', { class: 'at' }, a.title),
+            h('span', { class: 'aa' }, [a.artist, a.year, a.tracks && `${a.tracks} tracks`].filter(Boolean).join(' · '))))),
+        ]),
+        statusBar(`${count} object(s)`));
     },
 
     gallery(def, id) {

@@ -71,6 +71,7 @@ body { overflow: hidden; background: var(--wallpaper, var(--desk)); font-size: 1
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; font-size: 12px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
+.btn-link .pf { width: 14px; height: 14px; margin-right: 6px; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn-link {
   display: inline-flex; align-items: center; padding: 2px 10px; font: 12px "Pixelated MS Sans Serif", Arial, sans-serif;
@@ -139,6 +140,19 @@ body { overflow: hidden; background: var(--wallpaper, var(--desk)); font-size: 1
 .tags { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
 .card .tags { flex-wrap: nowrap; overflow: hidden; }
 .tag { padding: 1px 6px; font-size: 11px; background: var(--face); border: 1px solid var(--shade); border-top-color: var(--hi); border-left-color: var(--hi); }
+
+/* ---------- music ---------- */
+.music .label { font-weight: bold; margin: 4px 2px 6px; }
+.music .label ~ .label { margin-top: 14px; }
+.albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 2px; }
+.album { display: flex; flex-direction: column; min-width: 0; padding: 6px; text-decoration: none; color: var(--ink); border: 2px solid var(--shade); background: var(--paper); }
+.album:hover, .album:focus-visible { outline: 1px dotted var(--link); background: var(--hover); }
+.album .art { position: relative; aspect-ratio: 1; margin-bottom: 6px; background: var(--cover); }
+.album .art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.album .art .badge { position: absolute; right: 5px; bottom: 5px; width: 22px; height: 22px; padding: 3px; background: #f7f5ef; border: 1px solid #99947f; }
+.album .at { font-size: 12px; font-weight: bold; color: var(--link); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.album:hover .at { text-decoration: underline; }
+.album .aa { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- gallery ---------- */
 .hint { font-size: 11px; margin: 0 0 8px; color: var(--ink-2); }

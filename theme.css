@@ -186,3 +186,6 @@ menu[role=tablist]>li[aria-selected=true] {
   .window-body, textarea { scrollbar-color: var(--hi) var(--shade); }
 }
 .noscript { position: relative; z-index: 2; margin: 24px; color: var(--desk-ink); }
+@media (prefers-color-scheme: dark) {
+  .btn-link img[src$="github.svg"] { filter: invert(1); }
+}
