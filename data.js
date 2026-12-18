@@ -79,7 +79,8 @@ window.SITE = {
   ],
 
   /* Music window: one block per heading. "art" is the cover, "platform" the
-   * site it opens on (its logo sits on the cover). */
+   * site it opens on (its logo sits on the cover), "credit" an optional
+   * tooltip line such as the track I'm on. */
   music: [
     {
       heading: 'My releases',
@@ -91,6 +92,7 @@ window.SITE = {
     {
       heading: "Projects I'm on",
       items: [
+        { title: '24 HOURS OVERSEAS', artist: 'ACe', year: 2024, tracks: 12, credit: 'WE OUTSIDE (feat. Kxng Nox & Dace)', art: 'images/music/24-hours-overseas.jpg', platform: 'audiomack', url: 'https://audiomack.com/aceyokwe/album/24-hours-overseas' },
         { title: 'L05TF1L35', artist: 'T3NSHI', year: 2022, tracks: 17, art: 'images/music/l05tf1l35.jpg', platform: 'soundcloud', url: 'https://soundcloud.com/t3nshii/sets/l05tf1l3s' },
       ],
     },

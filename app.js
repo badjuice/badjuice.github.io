@@ -409,7 +409,7 @@
       return h('div', { class: 'music' },
         blocks.map((b) => [
           h('p', { class: 'label' }, b.heading),
-          h('div', { class: 'albums' }, (b.items || []).map((a) => h('a', { class: 'album', ...linkAttrs(a.url), title: `${a.title} · ${a.artist}` },
+          h('div', { class: 'albums' }, (b.items || []).map((a) => h('a', { class: 'album', ...linkAttrs(a.url), title: [`${a.title} · ${a.artist}`, a.credit].filter(Boolean).join('\n') },
             h('div', { class: 'art' },
               h('img', { src: a.art, alt: '', width: 300, height: 300 }),
               a.platform && h('img', { class: 'badge', src: `images/platforms/${a.platform}.svg`, alt: a.platform })),
