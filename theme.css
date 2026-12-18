@@ -1,0 +1,188 @@
+/* Site colours. The first two blocks are the palette, light and dark;
+ * the rest repaints vendor/98.css and the browser controls with it. */
+:root {
+  --desk: #7fa480;       --desk-ink: #080909;
+  --face: #d3cfc1;       /* window frames and buttons */
+  --hi: #f7f5ef;         --light: #e2decf;
+  --shade: #99947f;      --dark: #3b3a33;
+  --paper: #f7f5ef;      --cover: #eeebe2;      --hover: #e9eee3;
+  --ink: #080909;        --ink-2: #3b3a33;      --muted: #67634f;
+  --link: #3f6241;       --accent: #7fa480;     --danger: #a3372f;
+  --sel: #3f6241;        --sel-ink: #f7f5ef;
+  --title-a: #3b3a33;    --title-b: #5b7f5d;    --title-ink: #f7f5ef;
+  --title-off-a: #77735f; --title-off-b: #99947f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #1b1c19;     --desk-ink: #eeebe2;
+    --face: #363731;
+    --hi: #5f6056;       --light: #45463e;
+    --shade: #20211d;    --dark: #0b0c0a;
+    --paper: #22231f;    --cover: #2c2d28;      --hover: #2b312a;
+    --ink: #eeebe2;      --ink-2: #c9c5b8;      --muted: #a8a38f;
+    --link: #a3c4a4;     --danger: #e08a80;
+    --sel: #7fa480;      --sel-ink: #080909;
+    --title-a: #3f6241;  --title-b: #5b7f5d;
+    --title-off-a: #2c2d28; --title-off-b: #45463e;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- 98.css repainted ---------- */
+body {
+  color: var(--ink);
+}
+button,
+input[type=reset],
+input[type=submit] {
+  background: var(--face);
+  box-shadow: inset -1px -1px var(--dark),inset 1px 1px var(--hi),inset -2px -2px var(--shade),inset 2px 2px var(--light);
+  text-shadow: 0 0 var(--ink);
+}
+button.default,
+input[type=reset].default,
+input[type=submit].default {
+  box-shadow: inset -2px -2px var(--dark),inset 1px 1px var(--dark),inset 2px 2px var(--hi),inset -3px -3px var(--shade),inset 3px 3px var(--light);
+}
+.vertical-bar {
+  background: var(--face);
+  box-shadow: inset -1px -1px var(--dark),inset 1px 1px var(--hi),inset -2px -2px var(--shade),inset 2px 2px var(--light);
+}
+button:not(:disabled):active,
+input[type=reset]:not(:disabled):active,
+input[type=submit]:not(:disabled):active {
+  box-shadow: inset -1px -1px var(--hi),inset 1px 1px var(--dark),inset -2px -2px var(--light),inset 2px 2px var(--shade);
+  text-shadow: 1px 1px var(--ink);
+}
+button.default:not(:disabled):active,
+input[type=reset].default:not(:disabled):active,
+input[type=submit].default:not(:disabled):active {
+  box-shadow: inset 2px 2px var(--dark),inset -1px -1px var(--dark),inset -2px -2px var(--hi),inset 3px 3px var(--shade),inset -3px -3px var(--light);
+}
+button:focus,
+input[type=reset]:focus,
+input[type=submit]:focus {
+  outline: 1px dotted var(--ink);
+}
+:disabled,
+:disabled+label,
+input[readonly],
+input[readonly]+label {
+  color: var(--muted);
+}
+:disabled+label,
+button:disabled,
+input[type=reset]:disabled,
+input[type=submit]:disabled {
+  text-shadow: 1px 1px 0 var(--hi);
+}
+.window {
+  background: var(--face);
+  box-shadow: inset -1px -1px var(--dark),inset 1px 1px var(--light),inset -2px -2px var(--shade),inset 2px 2px var(--hi);
+}
+.title-bar {
+  background: linear-gradient(90deg,var(--title-a),var(--title-b));
+}
+.title-bar.inactive {
+  background: linear-gradient(90deg,var(--title-off-a),var(--title-off-b));
+}
+.title-bar-text {
+  color: var(--title-ink);
+}
+.status-bar-field {
+  box-shadow: inset -1px -1px var(--light),inset 1px 1px var(--shade);
+}
+textarea {
+  background-color: var(--paper);
+  box-shadow: inset -1px -1px var(--hi),inset 1px 1px var(--shade),inset -2px -2px var(--light),inset 2px 2px var(--dark);
+}
+input[type=email]:disabled,
+input[type=email]:read-only,
+input[type=number]:disabled,
+input[type=number]:read-only,
+input[type=password]:disabled,
+input[type=password]:read-only,
+input[type=search]:disabled,
+input[type=search]:read-only,
+input[type=tel]:disabled,
+input[type=tel]:read-only,
+input[type=text]:disabled,
+input[type=text]:read-only,
+input[type=url]:disabled,
+input[type=url]:read-only,
+textarea:disabled {
+  background-color: var(--face);
+}
+a {
+  color: var(--link);
+}
+a:focus {
+  outline: 1px dotted var(--link);
+}
+pre {
+  background: var(--paper);
+  box-shadow: inset -1px -1px var(--hi),inset 1px 1px var(--shade),inset -2px -2px var(--light),inset 2px 2px var(--dark);
+}
+::-webkit-scrollbar-corner {
+  background: var(--light);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--light);
+  box-shadow: inset -1px -1px var(--dark),inset 1px 1px var(--hi),inset -2px -2px var(--shade),inset 2px 2px var(--light);
+}
+menu[role=tablist]>li {
+  box-shadow: inset -1px 0 var(--dark),inset 1px 1px var(--light),inset -2px 0 var(--shade),inset 2px 2px var(--hi);
+}
+menu[role=tablist]>li>a {
+  color: var(--ink);
+}
+menu[role=tablist]>li>a:focus {
+  outline: 1px dotted var(--ink);
+}
+.sunken-panel,
+table {
+  background-color: var(--paper);
+}
+table>thead>tr>* {
+  background: var(--face);
+  box-shadow: inset -1px -1px var(--dark),inset 1px 1px var(--hi),inset -2px -2px var(--shade),inset 2px 2px var(--light);
+}
+table>tbody>tr.highlighted {
+  background-color: var(--title-a);
+  color: var(--title-ink);
+}
+.field-border {
+  background: var(--paper);
+}
+.field-border,
+.field-border-disabled {
+  box-shadow: inset -1px -1px var(--hi),inset 1px 1px var(--shade),inset -2px -2px var(--light),inset 2px 2px var(--dark);
+}
+.field-border-disabled {
+  background: var(--face);
+}
+.status-field-border {
+  background: var(--face);
+  box-shadow: inset -1px -1px var(--light),inset 1px 1px var(--shade);
+}
+
+menu[role=tablist]>li[aria-selected=true] {
+  background-color: var(--face);
+}
+.window-body hr {
+  border: 0;
+  border-top: 1px solid var(--shade);
+  border-bottom: 1px solid var(--hi);
+}
+
+/* The minimize, maximize and close glyphs are black images: keep their buttons light. */
+.title-bar-controls button {
+  background-color: #d3cfc1;
+  box-shadow: inset -1px -1px #3b3a33, inset 1px 1px #f7f5ef, inset -2px -2px #99947f, inset 2px 2px #e2decf;
+}
+.window-body, textarea { scrollbar-color: var(--shade) var(--light); }
+@media (prefers-color-scheme: dark) {
+  .window-body, textarea { scrollbar-color: var(--hi) var(--shade); }
+}
+.noscript { position: relative; z-index: 2; margin: 24px; color: var(--desk-ink); }
