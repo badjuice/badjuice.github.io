@@ -35,6 +35,7 @@ window.SITE = {
   /* Profile links in the About window. "icon" is shown in the button. */
   contacts: [
     { label: 'GitHub', icon: 'images/platforms/github.svg', href: 'https://github.com/badjuice' },
+    { label: 'GitLab', icon: 'images/platforms/gitlab.svg', href: 'https://gitlab.com/badjuice' },
     { label: 'SoundCloud', icon: 'images/platforms/soundcloud.svg', href: 'https://soundcloud.com/kxngnox/tracks' },
     { label: 'YouTube', icon: 'images/platforms/youtube.svg', href: 'https://www.youtube.com/@kxngnox/videos' },
     { label: 'Spotify', icon: 'images/platforms/spotify.svg', href: 'https://open.spotify.com/artist/5e2sqvZ9YXV64MDcFupsWb' },
@@ -58,7 +59,7 @@ window.SITE = {
    * fit (narrower than "width" when there isn't room for it right of x),
    * center (middle of the desktop) */
   windows: {
-    about: { type: 'about', title: 'About Me', icon: 'computer', width: 520, center: true, openOnLoad: true },
+    about: { type: 'about', title: 'About Me', icon: 'computer', width: 580, center: true, openOnLoad: true },
     projects: { type: 'projects', title: 'C:\\Dev\\Projects', icon: 'folder', width: 860, x: 120, y: 20, fit: true, allLabel: 'All' },
     music: { type: 'music', title: 'C:\\Music', icon: 'music', width: 520 },
     snake: { type: 'snake', title: 'Snake.exe', icon: 'joystick', width: 310, resizable: false },
