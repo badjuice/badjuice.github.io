@@ -24,7 +24,7 @@ window.SITE = {
   owner: {
     name: 'Nox Fortes',
     photo: 'images/avatar.png',
-    bio: 'I bring things to life through code... Mostly small tools for problems I keep running into. I also make music as Kxng Nox.',
+    bio: 'I bring things to life through code... Mostly small tools for problems I keep running into, and TximTxom, a card game you can play in the browser. I also make music as Kxng Nox.',
     bioSecondary: "I wanted to say something more meaningful here, but I think there is a character lim",
     facts: [
       ['Location', 'Nowhere to be found'],
@@ -37,6 +37,8 @@ window.SITE = {
     { label: 'GitHub', icon: 'images/platforms/github.svg', href: 'https://github.com/badjuice' },
     { label: 'SoundCloud', icon: 'images/platforms/soundcloud.svg', href: 'https://soundcloud.com/kxngnox/tracks' },
     { label: 'YouTube', icon: 'images/platforms/youtube.svg', href: 'https://www.youtube.com/@kxngnox/videos' },
+    { label: 'Spotify', icon: 'images/platforms/spotify.svg', href: 'https://open.spotify.com/artist/5e2sqvZ9YXV64MDcFupsWb' },
+    { label: 'Instagram', icon: 'images/platforms/instagram.svg', href: 'https://www.instagram.com/kxngnox/' },
   ],
 
   startMenu: { label: 'Start', icon: 'start', banner: 'Nox Fortes', shutdown: true },
@@ -52,10 +54,11 @@ window.SITE = {
   /* Windows. The key is the window id used by "open" above.
    * type: about | articles | projects | music | gallery | table | snake | text
    * Optional on every window: width, height, x, y, resizable, openOnLoad,
-   * fit (narrower than "width" when there isn't room for it right of x) */
+   * fit (narrower than "width" when there isn't room for it right of x),
+   * center (middle of the desktop) */
   windows: {
-    about: { type: 'about', title: 'About Me', icon: 'computer', width: 330, x: 120, y: 20, openOnLoad: true },
-    projects: { type: 'projects', title: 'C:\\Dev\\Projects', icon: 'folder', width: 860, x: 565, y: 20, fit: true, allLabel: 'All', openOnLoad: true },
+    about: { type: 'about', title: 'About Me', icon: 'computer', width: 520, center: true, openOnLoad: true },
+    projects: { type: 'projects', title: 'C:\\Dev\\Projects', icon: 'folder', width: 860, x: 120, y: 20, fit: true, allLabel: 'All' },
     music: { type: 'music', title: 'C:\\Music', icon: 'music', width: 520 },
     snake: { type: 'snake', title: 'Snake.exe', icon: 'joystick', width: 310, resizable: false },
   },
@@ -65,17 +68,18 @@ window.SITE = {
    * pixel-art logos sharp). Without an "image" a card shows a folder. */
   projects: [
     { repo: 'tximtxom', name: 'TximTxom', image: 'images/logos/tximtxom.png', pixel: true, category: 'Games', play: 'https://badjuice.github.io/tximtxom/' },
+    { repo: 'salandreas', name: 'Salandreas', image: 'images/logos/salandreas.png', pixel: true, category: 'Games' },
+    { repo: 'snag', image: 'images/logos/snag.png', category: 'Browser' },
     { repo: 'EpicLibraryToolExplode', image: 'images/logos/EpicLibraryToolExplode.png', category: 'Tools' },
+    { repo: 'noesis', name: 'Noesis', image: 'images/logos/noesis.png', pixel: true, category: 'Tools' },
     { repo: 'TabsExplode', image: 'images/logos/TabsExplode.png', category: 'Browser' },
-    { repo: 'url2pdf', image: 'images/logos/url2pdf.png', pixel: true, category: 'Tools' },
     { repo: 'scrollshot', image: 'images/logos/scrollshot.png', category: 'Browser' },
+    { repo: 'url2pdf', image: 'images/logos/url2pdf.png', pixel: true, category: 'Tools' },
     { repo: 'twitter-media-downloader', image: 'images/logos/twitter-media-downloader.png', category: 'Browser' },
     { repo: 'reddit-media-downloader', image: 'images/logos/reddit-media-downloader.png', category: 'Browser' },
     { repo: 'sketchplanations-reader', image: 'images/logos/sketchplanations-reader.png', category: 'Android' },
     { repo: 'SketchplanationsExplode', image: 'images/logos/SketchplanationsExplode.png', category: 'Android' },
     { repo: 'fsck_you', image: 'images/logos/fsck_you.png', pixel: true, category: 'Tools' },
-    { repo: 'elsa-document-management', image: 'images/logos/elsa-document-management.png', pixel: true, category: 'Demos' },
-    { repo: 'ocelot-demo', image: 'images/logos/ocelot-demo.png', pixel: true, category: 'Demos' },
   ],
 
   /* Music window: one block per heading. "art" is the cover, "platform" the
@@ -99,5 +103,5 @@ window.SITE = {
   ],
 
   /* Public repos that should not appear in the Projects window. */
-  hideRepos: ['badjuice', 'badjuice.github.io'],
+  hideRepos: ['badjuice', 'badjuice.github.io', 'elsa-document-management', 'ocelot-demo'],
 };

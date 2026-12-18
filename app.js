@@ -51,6 +51,9 @@
     target: external ?? isExternal(href) ? '_blank' : null,
     rel: external ?? isExternal(href) ? 'noopener noreferrer' : null,
   });
+  // Pixel icons in images/lang/ for the languages on the project cards.
+  const LANG_ICONS = new Set(['typescript', 'javascript', 'powershell', 'python', 'kotlin', 'csharp', 'c', 'gdscript']);
+  const langSlug = (name) => String(name).toLowerCase().replace('#', 'sharp');
   const listFor = (def, id) => (Array.isArray(def.items) ? def.items : SITE[typeof def.items === 'string' ? def.items : id]) || [];
 
   /* ---------- tiny markdown ---------- */
@@ -207,7 +210,8 @@
     const dw = desktop.clientWidth, dh = desktop.clientHeight;
     const ww = w.el.offsetWidth, wh = w.el.offsetHeight;
     let x, y;
-    if (w.def.x != null && w.def.y != null) { x = w.def.x; y = w.def.y; }
+    if (w.def.center) { x = (dw - ww) / 2; y = Math.max(16, (dh - wh) / 2 - 40); }
+    else if (w.def.x != null && w.def.y != null) { x = w.def.x; y = w.def.y; }
     else {
       const step = cascade++ % 8;
       x = Math.max(110, Math.min((dw - ww) / 2, 260)) + step * 26;
@@ -387,7 +391,7 @@
               title,
               p.description && h('p', { class: 'cd', title: p.description }, p.description),
               h('div', { class: 'cf' },
-                h('div', { class: 'tags' }, (p.tags || []).map((t) => h('span', { class: 'tag' }, t))),
+                h('div', { class: 'tags' }, (p.tags || []).map((t) => h('span', { class: 'tag' }, LANG_ICONS.has(langSlug(t)) && h('img', { src: `images/lang/${langSlug(t)}.svg`, alt: '' }), t))),
                 p.play && h('a', { class: 'btn-link play', ...linkAttrs(p.play), 'aria-label': `Play ${p.name}` }, '▶ Play'))));
         }));
         status.textContent = `${shown.length} object(s)`;

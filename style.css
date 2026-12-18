@@ -119,7 +119,7 @@ body { overflow: hidden; background: var(--wallpaper, var(--desk)); font-size: 1
 /* ---------- projects ----------
  * Every card is the same size: one-line title, description cut at 3 lines
  * (its full text is the tooltip), one row of tags. */
-.tabs-wrap { margin-bottom: 8px; }
+.tabs-wrap { position: sticky; top: 0; z-index: 3; margin: 0 0 8px; padding-top: 2px; background: var(--face); }
 .tabs-wrap menu[role=tablist] { margin: 0; }
 .tabs-wrap menu[role=tablist] button { all: unset; display: block; margin: 4px 10px; font: 11px "Pixelated MS Sans Serif", Arial; cursor: pointer; }
 .tabs-wrap .tab-line { height: 2px; box-shadow: inset 0 1px var(--hi); background: var(--face); border-top: 1px solid var(--light); }
@@ -139,7 +139,8 @@ body { overflow: hidden; background: var(--wallpaper, var(--desk)); font-size: 1
 .card .play { position: relative; z-index: 1; }
 .tags { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
 .card .tags { flex-wrap: nowrap; overflow: hidden; }
-.tag { padding: 1px 6px; font-size: 11px; background: var(--face); border: 1px solid var(--shade); border-top-color: var(--hi); border-left-color: var(--hi); }
+.tag img { width: 16px; height: 16px; image-rendering: pixelated; vertical-align: -4px; margin-right: 4px; }
+.tag { white-space: nowrap; padding: 1px 6px; font-size: 11px; background: var(--face); border: 1px solid var(--shade); border-top-color: var(--hi); border-left-color: var(--hi); }
 
 /* ---------- music ---------- */
 .music .label { font-weight: bold; margin: 4px 2px 6px; }
@@ -252,7 +253,7 @@ body { overflow: hidden; background: var(--wallpaper, var(--desk)); font-size: 1
   .d-icon { flex: 1 0 62px; width: auto; }
   .win { position: static !important; width: auto !important; margin: 8px; }
   .win > .window { zoom: 1; width: auto !important; height: auto !important; }
-  .win .window-body { max-height: none; }
+  .win .window-body { max-height: none; overflow: visible; }
   .grip, .title-bar-controls button[aria-label=Maximize] { display: none; }
   .start-btn span, .task span { display: none; }
   .task { width: 40px; justify-content: center; }
