@@ -50,6 +50,7 @@ window.SITE = {
     { label: 'Projects', icon: 'folder', open: 'projects' },
     { label: 'Music', icon: 'music', open: 'music' },
     { label: 'Snake', icon: 'joystick', open: 'snake' },
+    { label: 'TximTxom', icon: 'images/tximtxom.png', href: 'https://badjuice.github.io/tximtxom/', external: true },
     { label: 'Katxupi', icon: 'images/katxupi.png', href: 'https://katxupi-react.vercel.app/', external: true },
   ],
 
