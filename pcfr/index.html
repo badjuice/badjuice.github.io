@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCFR Cabo Verde: níveis e progressão</title>
+<meta name="claude:search" content="Mapa de calor da Tabela Única de Remuneração da Administração Pública de Cabo Verde: 10 grupos de enquadramento funcional por 10 níveis, com incrementos. Passar o rato numa célula mostra o salário-base e os requisitos para progredir na horizontal (créditos de desempenho) e na vertical (concurso). Grelha colorida em degradê azul-amarelo-vermelho sobre fundo azul-marinho, numa só vista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#9aa6d6;--line:#1f2b5c;--card:#111d45;--acc:#f7e463}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(22px,2.6vw,36px)}
+h2{font-size:16px;margin-bottom:6px}
+p{margin:0}
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:14px clamp(12px,2vw,28px);max-width:1500px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px}
+header p{color:var(--mute);font-size:14px}
+header b{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;min-height:0}
+.board{display:grid;grid-template-columns:170px repeat(10,minmax(0,1fr)) 92px;grid-template-rows:auto repeat(10,minmax(0,1fr));gap:3px;min-height:0}
+.ch{font-size:12px;color:var(--mute);text-align:center;align-self:end;padding-bottom:2px}
+.rh{display:flex;flex-direction:column;justify-content:center;padding-right:8px;border-left:4px solid var(--g);padding-left:8px}
+.rh b{font-family:"Red Hat Display";font-size:15px}
+.rh span{font-size:12px;color:var(--mute);line-height:1.15}
+.c{border:0;border-radius:4px;font:700 clamp(11px,1vw,14px)/1 "Red Hat Text",system-ui,sans-serif;cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;position:relative;transition:transform .35s cubic-bezier(.3,.7,.4,1),box-shadow .3s,filter .3s}
+.c small{font-size:10px;font-weight:500;opacity:.75}
+.c:hover,.c:focus-visible,.c.on{transform:translateY(-2px) scale(1.09);z-index:2;box-shadow:0 0 0 2px #fff,0 8px 20px #0009;outline:0;transition:transform .45s cubic-bezier(.34,1.7,.5,1),box-shadow .2s,filter .2s}
+.board.focus .c:not(.on):not(.line){filter:saturate(.8) brightness(.84)}
+.c.line{filter:brightness(1.06)}
+.rh,.ch{transition:background .25s,color .25s}
+.rh.hi{background:linear-gradient(90deg,#ffffff1f,#ffffff00);border-radius:0 4px 4px 0}.rh.hi b{color:var(--acc)}.rh.hi span{color:var(--ink)}
+.ch.hi{color:#0b1433;background:var(--acc);border-radius:3px;font-weight:700}
+.c.tJ,.c.tS,.c.tE{--t:#ffffff}.c.tS{--t:#1d4ed8}.c.tE{--t:#c2185b}
+.c.tJ::before,.c.tS::before,.c.tE::before{content:"";position:absolute;top:0;right:0;width:14px;height:14px;background:var(--t);clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:4px;filter:drop-shadow(0 0 .5px #0b1433) drop-shadow(0 0 .5px #0b1433)}
+.cats span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--t);clip-path:polygon(0 0,100% 0,100% 100%)}
+.cr{font-size:12px}.cr a{color:var(--ink)}
+.c.hl{box-shadow:0 0 0 2px var(--acc)}
+.inc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.inc i{display:block;height:10px;border-radius:2px;background:#4fc1c6}
+aside{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.card{background:var(--card);border-radius:8px;padding:9px 13px}
+.card p{font-size:13px;color:#cfd6f5}
+.steps{display:grid;gap:6px;margin-top:4px}
+.step{display:grid;grid-template-columns:10px 1fr;gap:9px;font-size:13px;line-height:1.35;color:#cfd6f5}
+.step::before{content:"";border-radius:3px;background:var(--k)}
+.step b{color:var(--ink)}
+.cats{display:flex;gap:4px;margin-top:8px;font-size:12px}
+.cats span{flex:var(--n);white-space:nowrap;text-align:center;padding:3px 0;border-radius:3px;background:#1b2960;color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+abbr{text-decoration:underline dotted;cursor:help}
+.art{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.35;color:#cfd6f5;display:grid;gap:3px}
+.gl{flex:1 1 640px;font-size:12px;line-height:1.4}.gl b{color:var(--ink)}
+.legend{display:flex;align-items:center;gap:8px}
+.legend i{width:clamp(140px,22vw,320px);height:10px;border-radius:5px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6,#f7e463,#e8452c)}
+footer a{color:var(--mute)}
+#tip{position:fixed;z-index:10;width:340px;max-width:calc(100vw - 16px);background:#fff;color:#0b1433;border-radius:8px;padding:12px 14px;box-shadow:0 12px 32px #000a;font-size:13.5px;pointer-events:none;opacity:0;transition:opacity .1s}
+#tip.show{opacity:1}
+#tip.pin{pointer-events:auto;cursor:pointer}
+#tip.pin::after{content:"Clique ou toque para fechar";display:block;margin-top:8px;font-size:12px;color:#4a5378;text-align:center}
+#tip h3{font:800 17px/1.1 "Red Hat Display",system-ui,sans-serif;margin:0 0 2px}
+#tip .v{font:800 22px/1.1 "Red Hat Display",system-ui,sans-serif;color:#3b4fd8;margin:4px 0}
+#tip .m{color:#4a5378;font-size:12.5px}
+#tip dl{margin:8px 0 0;display:grid;gap:6px}
+#tip dt{font-weight:700;font-size:12px;color:#4a5378}
+#tip dd{margin:0}
+#tip .tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11.5px;font-weight:700;margin-right:4px;background:var(--k)}
+@media(max-width:1280px){main{grid-template-columns:minmax(0,1fr) 320px;gap:12px}.board{grid-template-columns:128px repeat(10,minmax(0,1fr)) 74px}.rh span{font-size:11px}.inc{font-size:11px;gap:4px}.c{font-size:clamp(10px,.95vw,13px);letter-spacing:-.02em}.card p,.step,.art{font-size:12.5px}.cats{font-size:11px;gap:3px}h2{font-size:15px}}
+@media(max-width:1000px){.app{height:auto}main{grid-template-columns:1fr}.board{height:min(78vh,620px)}aside{overflow:visible}}
+@media(max-width:600px){.board{grid-template-columns:64px repeat(10,minmax(0,1fr));height:70vh}.rh span,.incH,.inc{display:none}.c{font-size:9.5px}.c small{display:none}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.9)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes glow{50%{box-shadow:0 0 0 2px #fff,0 0 0 6px #ffffff33,0 6px 18px #0008}}
+.c{animation:pop .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--d)}
+.c.on.pinned{animation:glow 1.8s ease-in-out infinite}
+.inc i{transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--d)}
+.rh{animation:rise .5s ease-out backwards;animation-delay:var(--d)}
+aside .card,header,footer{animation:rise .6s ease-out backwards}
+aside .card:nth-child(1){animation-delay:.25s}aside .card:nth-child(2){animation-delay:.35s}aside .card:nth-child(3){animation-delay:.45s}aside .card:nth-child(4){animation-delay:.55s}footer{animation-delay:.6s}
+#tip{transform:translateY(6px) scale(.96);transform-origin:left center;transition:opacity .18s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+#tip.show{transform:none}
+#tip.glide{transition:opacity .18s,transform .25s,left .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes fx{from{opacity:0;transform:translateY(3px)}}
+#tip .fx{animation:fx .3s ease-out backwards}#tip #tB.fx{animation-delay:.05s}
+.odo{display:inline-flex;font-variant-numeric:tabular-nums;vertical-align:bottom}
+.odo .dg{display:inline-block;height:var(--h);overflow:hidden;width:1ch;transition:width .35s ease}
+.odo .dg.off{width:0}
+.odo .sp{display:inline-block;width:.28em}
+.odo .rl{display:flex;flex-direction:column;transition:transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dd)}
+.odo .rl span{display:block;height:var(--h);line-height:var(--h);text-align:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Salário-base na Função Pública: de <span id="o1">19 000</span> a <span id="o2">293 500</span> CVE</h1>
+  <p><abbr title="Plano de Carreiras, Funções e Remunerações">PCFR</abbr> (Plano de Carreiras, Funções e Remunerações) · <abbr title="Tabela Única de Remuneração">TUR</abbr> (Tabela Única de Remuneração) · <b>10 <abbr title="Grupos de Enquadramento Funcional">GEF</abbr> (Grupos de Enquadramento Funcional) × 10 níveis</b> · passe o rato, clique ou toque numa célula para ver como se progride</p>
+</header>
+<main>
+  <div class="board" id="board" aria-label="Tabela Única de Remuneração"></div>
+  <aside>
+    <div class="card">
+      <h2>Como se progride</h2>
+      <div class="steps">
+        <div class="step" style="--k:#4fc1c6"><span><b>Horizontal, na mesma categoria →</b> 1 nível acima no mesmo GEF. Pede 280 ou 210 CDD e dotação orçamental. Sem concurso.</span></div>
+        <div class="step" style="--k:#f7e463"><span><b>Horizontal, nova categoria →</b> só na carreira Técnica (júnior → sénior → especialista). CDD, concurso interno e dotação.</span></div>
+        <div class="step" style="--k:#e8452c"><span><b>Vertical →</b> nova função num GEF superior. Requisitos no artigo 35.º, abaixo.</span></div>
+      </div>
+      <div class="cats"><span style="--n:3;--t:#ffffff">J = Júnior 1-3</span><span style="--n:3;--t:#1d4ed8">S = Sénior 4-6</span><span style="--n:4;--t:#c2185b">E = Especialista 7-10</span></div>
+    </div>
+    <div class="card">
+      <h2>CDD: Créditos de Desempenho</h2>
+      <p>Soma das avaliações anuais (1 a 100 pontos); um ano abaixo de 50 não conta e os CDD que sobram transitam. A 70 pontos/ano, <b>280 CDD ≈ 4 anos</b> e <b>210 CDD ≈ 3 anos</b>.</p>
+    </div>
+    <div class="card">
+      <h2>Ingresso</h2>
+      <p>Apoio operacional: escolaridade obrigatória. Assistente técnico: 12.º ano. Técnico: licenciatura e estágio probatório de 1 ano (a 80% do 1.º nível). Entra-se, em regra, no nível I do GEF da função.</p>
+    </div>
+    <div class="card">
+      <h2>Artigo 35.º do Decreto-Lei n.º 4/2024</h2>
+      <p>Requisitos cumulativos da <b>evolução vertical</b> (nova função num GEF mais elevado):</p>
+      <ol class="art">
+        <li>Preencher os requisitos de perfil obrigatórios da nova função;</li>
+        <li>Ser aprovado em concurso interno aberto para evolução profissional;</li>
+        <li>Haver dotação orçamental prévia no serviço ou organismo para onde vai.</li>
+      </ol>
+    </div>
+  </aside>
+</main>
+<footer>
+  <span class="legend">19 000 <i></i> 293 500 CVE</span>
+  <span>Fontes: <a href="https://boe.incv.cv/Bulletins/View?id=86624">Decreto-Lei n.º 25/2025 (TUR)</a> · <a href="https://www.mf.gov.cv/documents/89129/4199801/Plano+de+Carreiras+Fun%C3%A7%C3%B5es+e+Remunera%C3%A7%C3%B5es.pdf">Decreto-Lei n.º 4/2024 (PCFR regime geral)</a> · sem suplementos · confirme atualizações do Orçamento do Estado</span>
+  <p class="gl"><b>Siglas:</b> PCFR = Plano de Carreiras, Funções e Remunerações · TUR = Tabela Única de Remuneração · GEF = Grupo de Enquadramento Funcional (faixa salarial onde a função é enquadrada após a avaliação de funções) · CDD = Créditos de Desempenho · CVE = escudo cabo-verdiano · J/S/E = Técnico júnior/sénior/especialista</p>
+  <span class="cr">Feito por <a href="https://github.com/badjuice">badjuice</a><span id="xl"></span></span>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const INC={1:2000,2:2000,3:2000,4:2000,5:5000,6:2500,7:3000,8:3500,9:4000,10:4500};
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+const GRP={1:"Apoio operacional",2:"Apoio operacional",3:"Assistente técnico",4:"Técnico",5:"Técnico",6:"Técnico",7:"Técnico",8:"Dirigente intermédio",9:"Dirigente superior",10:"Dirigente superior"};
+const QE=g=>g>=4&&g<=8;
+const val={};let base=19000;
+for(let g=1;g<=10;g++){val[g]=[];for(let n=0;n<10;n++)val[g][n]=base+n*INC[g];base=val[g][9];}
+const MIN=val[1][0],MAX=val[10][9];
+const fmt=x=>x.toLocaleString("pt-PT").replace(/ | /g," ");
+const stops=[[59,79,216],[79,193,198],[247,228,99],[232,69,44]];
+function col(v){
+  const t=Math.sqrt((v-MIN)/(MAX-MIN))*(stops.length-1),i=Math.min(Math.floor(t),stops.length-2),f=t-i;
+  const c=stops[i].map((a,k)=>Math.round(a+(stops[i+1][k]-a)*f));
+  const lum=(0.299*c[0]+0.587*c[1]+0.114*c[2]);
+  return {bg:`rgb(${c})`,fg:lum>150?"#0b1433":"#fff"};
+}
+const cat=n=>n<3?"Técnico júnior":n<6?"Técnico sénior":"Técnico especialista";
+const catShort=n=>n<3?"J":n<6?"S":"E";
+// requisito para subir do nível n (0-based) para n+1, carreira técnica
+const TEC=[
+ [280,0,"280 CDD obtidos no 1.º nível de Técnico júnior + dotação orçamental","art. 52.º n.º 1"],
+ [210,0,"210 CDD + dotação orçamental","art. 52.º n.º 2"],
+ [280,1,"Acesso a Técnico sénior: 280 CDD + concurso interno + dotação orçamental","art. 52.º n.º 3"],
+ [280,0,"280 CDD + dotação orçamental","art. 52.º n.º 4"],
+ [210,0,"210 CDD + dotação orçamental","art. 52.º n.º 5"],
+ [280,1,"Acesso a Técnico especialista: 280 CDD + concurso interno + dotação orçamental","art. 52.º n.º 6"],
+ [280,0,"280 CDD obtidos no 1.º nível de Técnico especialista + dotação orçamental","art. 52.º n.º 7"],
+ [210,0,"210 CDD + dotação orçamental","art. 52.º n.º 8"],
+ [210,0,"210 CDD + dotação orçamental","art. 52.º n.º 9"]];
+const yrs=c=>`≈ ${(c/70).toFixed(1).replace(".",",")} anos a 70 pts/ano`;
+function horiz(g,n){
+  if(g>=8)return {k:"#c9cfe8",t:"Fora do PCFR do regime geral",d:"Cargos dirigentes e quadro especial seguem estatuto próprio (comissão de serviço); não há progressão por CDD definida no Decreto-Lei n.º 4/2024."};
+  if(n===9){
+    if(g>=4)return {k:"#c9cfe8",t:"Topo do GEF",d:"Na carreira pluricategorial pode, excecionalmente, aceder a níveis do GEF imediatamente acima (até 10 níveis), sem mudar o GEF da função (Decreto-Lei n.º 25/2025, art. 9.º)."};
+    return {k:"#c9cfe8",t:"Topo do GEF",d:"Só se progride por evolução vertical (nova função num GEF superior)."};
+  }
+  const nx=`nível ${ROM[n+1]}: ${fmt(val[g][n+1])} CVE (+${fmt(INC[g])})`;
+  if(g>=4){const [c,conc,txt,art]=TEC[n];return {k:conc?"#f7e463":"#4fc1c6",t:(conc?"Nova categoria → ":"→ ")+nx,d:`${txt}. ${yrs(c)}. Decreto-Lei n.º 4/2024, ${art}.`};}
+  return {k:"#4fc1c6",t:"→ "+nx,d:`280 CDD + dotação orçamental. ${yrs(280)}. Decreto-Lei n.º 4/2024, art. ${g===3?56:60}.º.`};
+}
+function vert(g){
+  if(g===10)return "Topo da tabela.";
+  const to=`GEF ${g+1} (${GRP[g+1]}), nível I: ${fmt(val[g+1][0])} CVE`;
+  if(g>=7)return `${to}. Cargos dirigentes: nomeação em comissão de serviço, segundo o estatuto do pessoal dirigente.`;
+  const perfil=g===2?" (exige 12.º ano)":g===3?" (exige licenciatura)":"";
+  return `${to}. Requisitos de perfil da nova função${perfil} + concurso interno + dotação orçamental. Decreto-Lei n.º 4/2024, art. 35.º (ver o cartão «Artigo 35.º»).`;
+}
+const B=document.getElementById("board"),tip=document.getElementById("tip");
+const odos=[];
+function odo(el,N=6){
+  el.classList.add("odo");
+  el.innerHTML=Array.from({length:N},(_,i)=>(N-1-i===2?'<span class="sp"></span>':"")+`<span class="dg${i<N-1?" off":""}" aria-hidden="true"><span class="rl" style="--dd:${i*45}ms">${[..."0123456789"].map(d=>`<span>${d}</span>`).join("")}</span></span>`).join("");
+  const dg=[...el.querySelectorAll(".dg")];let cur="0".repeat(N),hp=0;
+  const draw=()=>{dg.forEach((d,i)=>{d.firstChild.style.transform=`translate3d(0,${-cur[i]*hp}px,0)`;});};
+  const fit=()=>{hp=Math.round(parseFloat(getComputedStyle(el).fontSize)*1.15);el.style.setProperty("--h",hp+"px");};
+  const set=v=>{cur=String(Math.round(v)).padStart(N,"0");let lead=true;
+    el.setAttribute("aria-label",fmt(v));
+    dg.forEach((d,i)=>{if(cur[i]!=="0"||i===N-1)lead=false;d.classList.toggle("off",lead);});draw();};
+  fit();odos.push(()=>{fit();draw();});
+  return set;
+}
+addEventListener("resize",()=>odos.forEach(f=>f()));
+const o1=odo(document.getElementById("o1")),o2=odo(document.getElementById("o2"));
+o1(0);o2(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{o1(MIN);o2(MAX);}));
+tip.innerHTML=`<h3 id="tH"></h3><div class="m" id="tG"></div><div class="v"><span id="tV"></span> CVE</div><div id="tB"></div>`;
+const [tH,tG,tV,tB]=["tH","tG","tV","tB"].map(i=>document.getElementById(i)),setV=odo(tV);
+const fx=(...els)=>els.forEach(e=>{e.classList.remove("fx");void e.offsetWidth;e.classList.add("fx");});
+let h=`<div></div>`+ROM.map((r,i)=>`<div class="ch" data-n="${i}">${r}</div>`).join("")+`<div class="ch incH">Incremento</div>`;
+const maxInc=Math.max(...Object.values(INC));
+for(let g=10;g>=1;g--){
+  h+=`<div class="rh" data-g="${g}" style="--g:${col(val[g][4]).bg};--d:${(10-g)*30}ms"><b>GEF ${g}</b><span>${GRP[g]}${QE(g)?" · Quadro especial":""}</span></div>`;
+  for(let n=0;n<10;n++){const c=col(val[g][n]);
+    h+=`<button class="c${g>=4&&g<=7?" t"+catShort(n):""}" data-g="${g}" data-n="${n}" style="background:${c.bg};color:${c.fg};--d:${(g-1+n)*28+100}ms" aria-label="GEF ${g}, nível ${ROM[n]}: ${fmt(val[g][n])} escudos">${fmt(val[g][n]/1000)}k${g>=4&&g<=7?`<small>${catShort(n)}</small>`:""}</button>`;}
+  h+=`<div class="inc"><i style="width:${INC[g]/maxInc*52}px;--d:${(g-1)*40+400}ms"></i>+${fmt(INC[g])}</div>`;
+}
+B.innerHTML=h;
+function show(el){
+  const g=+el.dataset.g,n=+el.dataset.n,v=val[g][n],hz=horiz(g,n);
+  B.querySelectorAll(".c.on").forEach(x=>x.classList.remove("on"));el.classList.add("on");
+  const pct=n?((v/val[g][0]-1)*100).toFixed(1).replace(".",","):null;
+  tH.textContent=`GEF ${g} · Nível ${ROM[n]}`;
+  tG.textContent=GRP[g]+(g>=4&&g<=7?" · "+cat(n):"");
+  setV(v);
+  tB.innerHTML=`<div class="m">Incremento do GEF (Grupo de Enquadramento Funcional): +${fmt(INC[g])} CVE (${(INC[g]/val[g][0]*100).toFixed(1).replace(".",",")}% do nível I)${pct?` · +${pct}% face ao nível I`:""}</div>
+  <dl><dt><span class="tag" style="--k:${hz.k}">Horizontal</span>${hz.t}</dt><dd>${hz.d}</dd>
+  <dt><span class="tag" style="--k:#e8452c;color:#fff">Vertical</span></dt><dd>${vert(g)}</dd></dl>`;
+  fx(tH,tG,tB);
+  B.classList.add("focus");
+  B.querySelectorAll(".c").forEach(c=>c.classList.toggle("line",c!==el&&(+c.dataset.g===g||+c.dataset.n===n)));
+  B.querySelectorAll(".rh").forEach(x=>x.classList.toggle("hi",+x.dataset.g===g));
+  B.querySelectorAll(".ch[data-n]").forEach(x=>x.classList.toggle("hi",+x.dataset.n===n));
+  tip.classList.toggle("glide",tip.classList.contains("show"));
+  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=r.right+10,y=r.top+r.height/2-th/2;
+  if(x+tw>innerWidth-8)x=r.left-tw-10;
+  if(x<8)x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2)),y=r.bottom+8;
+  if(y+th>innerHeight-8)y=Math.max(8,r.top-th-8);
+  tip.style.left=x+"px";tip.style.top=Math.max(8,y)+"px";tip.classList.add("show");
+}
+let pinned=null,touch=false,closed=null,ht=0;
+function hide(){clearTimeout(ht);B.classList.remove("focus");B.querySelectorAll(".line,.hi").forEach(c=>c.classList.remove("line","hi"));B.querySelector(".pinned")?.classList.remove("pinned");pinned=null;tip.classList.remove("show","pin","glide");B.querySelectorAll(".c.on").forEach(x=>x.classList.remove("on"));}
+const hideSoon=()=>{clearTimeout(ht);ht=setTimeout(hide,90);};
+const shown=c=>tip.classList.contains("show")&&c.classList.contains("on");
+addEventListener("pointerdown",e=>{touch=e.pointerType!=="mouse";},true);
+// rato: a dica segue o cursor e desaparece fora das células
+addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse"||pinned)return;
+  const c=e.target.closest?.(".c");
+  if(c&&B.contains(c)){if(c===closed)return;closed=null;clearTimeout(ht);if(!shown(c))show(c);}
+  else{closed=null;if(tip.classList.contains("show"))hideSoon();}
+},{passive:true});
+document.documentElement.addEventListener("pointerleave",()=>{if(!pinned)hide();});
+B.addEventListener("focusin",e=>{const c=e.target.closest(".c");if(c&&!touch&&!shown(c))show(c);});
+B.addEventListener("focusout",()=>{if(!pinned&&!touch)hideSoon();});
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".c");
+  if(!c){if(tip.classList.contains("show"))hide();return;}
+  if(!touch){if(shown(c)){hide();closed=c;}else show(c);return;}
+  if(pinned===c){hide();return;}
+  B.querySelector(".pinned")?.classList.remove("pinned");show(c);pinned=c;c.classList.add("pinned");tip.classList.add("pin");
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
+if(/github\.io$/.test(location.hostname))document.getElementById("xl").innerHTML=' · <a href="2026-12-21_PCFR_Cabo_Verde.xlsx" download>Excel (.xlsx)</a>';
+addEventListener("scroll",hide,{passive:true});
+}
+</script>
+</body>
+</html>
