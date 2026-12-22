@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PCFR Cabo Verde: níveis e progressão</title>
-<meta name="version" content="1.7.2">
+<meta name="version" content="1.7.3">
 <meta name="claude:search" content="Mapa de calor da Tabela Única de Remuneração da Administração Pública de Cabo Verde: 10 grupos de enquadramento funcional por 10 níveis, com incrementos. Passar o rato numa célula mostra o salário-base e os requisitos para progredir na horizontal (créditos de desempenho) e na vertical (concurso). Grelha colorida em degradê azul-amarelo-vermelho sobre fundo azul-marinho, numa só vista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -132,7 +132,7 @@ aside .card:nth-child(1){animation-delay:.25s}aside .card:nth-child(2){animation
     </div>
     <div class="card cr">
       <span>Feito por <a href="https://github.com/badjuice">badjuice</a><span id="xl"></span></span>
-      <span class="ver" title="Histórico no CHANGELOG.md">v1.7.2 · 21/12/2026</span>
+      <span class="ver" title="Histórico no CHANGELOG.md">v1.7.3 · 21/12/2026</span>
     </div>
   </aside>
 </main>
@@ -266,7 +266,7 @@ document.addEventListener("click",e=>{
   B.querySelector(".pinned")?.classList.remove("pinned");show(c);pinned=c;c.classList.add("pinned");tip.classList.add("pin");
 });
 addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
-if(/github\.io$/.test(location.hostname))document.getElementById("xl").innerHTML=' · <a href="2026-12-21_PCFR_Cabo_Verde.xlsx" download>Excel (.xlsx)</a>';
+if(/github\.io$/.test(location.hostname))document.getElementById("xl").innerHTML=' · <a href="2026-12-21_PCFR_Cabo_Verde.xlsx" download>Descarregar folha de cálculo</a>';
 addEventListener("scroll",hide,{passive:true});
 }
 </script>

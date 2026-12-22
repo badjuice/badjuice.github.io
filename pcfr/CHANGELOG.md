@@ -3,6 +3,9 @@
 Página de vista única com a Tabela Única de Remuneração (TUR) e os requisitos de progressão do PCFR.
 Publicada em https://badjuice.github.io/pcfr/.
 
+## 1.7.3 (2026-12-21)
+- O link para o Excel no cartão de créditos diz agora "Descarregar folha de cálculo".
+
 ## 1.7.2 (2026-12-21)
 - Soltar uma célula fixa já não a faz desaparecer e reaparecer. A causa era a animação de entrada da página: ao perder o brilho de célula fixa, a célula voltava a essa animação, que recomeçava com a célula invisível. Agora a animação de entrada só corre ao abrir a página.
 
