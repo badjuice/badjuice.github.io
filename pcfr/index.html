@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PCFR Cabo Verde: níveis e progressão</title>
+<meta name="version" content="1.7.0">
 <meta name="claude:search" content="Mapa de calor da Tabela Única de Remuneração da Administração Pública de Cabo Verde: 10 grupos de enquadramento funcional por 10 níveis, com incrementos. Passar o rato numa célula mostra o salário-base e os requisitos para progredir na horizontal (créditos de desempenho) e na vertical (concurso). Grelha colorida em degradê azul-amarelo-vermelho sobre fundo azul-marinho, numa só vista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,12 +38,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;min-height:
 .c.tJ,.c.tS,.c.tE{--t:#1d4ed8}.c.tS{--t:#c2185b}.c.tE{--t:#3b0764}
 .c.tJ::before,.c.tS::before,.c.tE::before{content:"";position:absolute;top:0;right:0;width:14px;height:14px;background:var(--t);clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:4px;filter:drop-shadow(0 0 .5px #0b1433) drop-shadow(0 0 .5px #0b1433)}
 .cats span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--t);clip-path:polygon(0 0,100% 0,100% 100%)}
-.cr{font-size:12px}.cr a{color:var(--ink)}
+.cr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12.5px;color:var(--mute);margin-top:auto;padding-block:4px}.cr a{color:var(--ink)}.ver{font-variant-numeric:tabular-nums}
 .c.hl{box-shadow:0 0 0 2px var(--acc)}
 .inc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
 .inc i{display:block;height:10px;border-radius:2px;background:#4fc1c6}
-aside{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
-.card{background:var(--card);border-radius:8px;padding:9px 13px}
+aside{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto}
+.card{background:var(--card);border-radius:8px;padding:8px 13px}
 .card p{font-size:13px;color:#cfd6f5}
 .steps{display:grid;gap:6px;margin-top:4px}
 .step{display:grid;grid-template-columns:10px 1fr;gap:9px;font-size:13px;line-height:1.35;color:#cfd6f5}
@@ -79,7 +80,7 @@ footer a{color:var(--mute)}
 .inc i{transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--d)}
 .rh{animation:rise .5s ease-out backwards;animation-delay:var(--d)}
 aside .card,header,footer{animation:rise .6s ease-out backwards}
-aside .card:nth-child(1){animation-delay:.25s}aside .card:nth-child(2){animation-delay:.35s}aside .card:nth-child(3){animation-delay:.45s}aside .card:nth-child(4){animation-delay:.55s}footer{animation-delay:.6s}
+aside .card:nth-child(1){animation-delay:.25s}aside .card:nth-child(2){animation-delay:.35s}aside .card:nth-child(3){animation-delay:.45s}aside .card:nth-child(4){animation-delay:.55s}aside .card:nth-child(5){animation-delay:.65s}footer{animation-delay:.6s}
 #tip{transform:translateY(6px) scale(.96);transform-origin:left center;transition:opacity .18s,transform .25s cubic-bezier(.3,1.4,.5,1)}
 #tip.show{transform:none}
 #tip.glide{transition:opacity .18s,transform .25s,left .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1)}
@@ -129,13 +130,16 @@ aside .card:nth-child(1){animation-delay:.25s}aside .card:nth-child(2){animation
         <li>Haver dotação orçamental prévia no serviço ou organismo para onde vai.</li>
       </ol>
     </div>
+    <div class="card cr">
+      <span>Feito por <a href="https://github.com/badjuice">badjuice</a><span id="xl"></span></span>
+      <span class="ver" title="Histórico no CHANGELOG.md">v1.7.0 · 21/12/2026</span>
+    </div>
   </aside>
 </main>
 <footer>
   <span class="legend">19 000 <i></i> 293 500 CVE</span>
   <span>Fontes: <a href="https://boe.incv.cv/Bulletins/View?id=86624">Decreto-Lei n.º 25/2025 (TUR)</a> · <a href="https://www.mf.gov.cv/documents/89129/4199801/Plano+de+Carreiras+Fun%C3%A7%C3%B5es+e+Remunera%C3%A7%C3%B5es.pdf">Decreto-Lei n.º 4/2024 (PCFR regime geral)</a> · sem suplementos · confirme atualizações do Orçamento do Estado</span>
   <p class="gl"><b>Siglas:</b> PCFR = Plano de Carreiras, Funções e Remunerações · TUR = Tabela Única de Remuneração · GEF = Grupo de Enquadramento Funcional (faixa salarial onde a função é enquadrada após a avaliação de funções) · CDD = Créditos de Desempenho · CVE = escudo cabo-verdiano · J/S/E = Técnico júnior/sénior/especialista</p>
-  <span class="cr">Feito por <a href="https://github.com/badjuice">badjuice</a><span id="xl"></span></span>
 </footer>
 </div>
 <div id="tip" role="tooltip"></div>
