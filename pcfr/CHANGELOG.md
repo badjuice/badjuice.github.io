@@ -3,6 +3,9 @@
 Página de vista única com a Tabela Única de Remuneração (TUR) e os requisitos de progressão do PCFR.
 Publicada em https://badjuice.github.io/pcfr/.
 
+## 1.7.1 (2026-12-21)
+- Soltar uma dica fixa clicando na mesma célula já não a faz reaparecer: a célula encolhe ao soltar e o cursor caía no espaço entre células, o que reativava o hover. Agora a célula só volta a mostrar a dica depois de o rato ir para outra célula ou sair da tabela.
+
 ## 1.7.0 (2026-12-21)
 - Créditos ("Feito por badjuice", com link para o perfil GitHub) passam do rodapé para um cartão próprio, no fim da coluna lateral.
 - Número de versão e data no mesmo cartão; `<meta name="version">` no cabeçalho.
