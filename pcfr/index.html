@@ -59,8 +59,7 @@ abbr{text-decoration:underline dotted;cursor:help}
 footer a{color:var(--mute)}
 #tip{position:fixed;z-index:10;width:340px;max-width:calc(100vw - 16px);background:#fff;color:#0b1433;border-radius:8px;padding:12px 14px;box-shadow:0 12px 32px #000a;font-size:13.5px;pointer-events:none;opacity:0;transition:opacity .1s}
 #tip.show{opacity:1}
-#tip.pin{pointer-events:auto;cursor:pointer}
-#tip.pin::after{content:"Clique ou toque para fechar";display:block;margin-top:8px;font-size:12px;color:#4a5378;text-align:center}
+#tip.pin::after{content:"Clique na célula ou fora da tabela para fechar";display:block;margin-top:8px;font-size:12px;color:#4a5378;text-align:center}
 #tip h3{font:800 17px/1.1 "Red Hat Display",system-ui,sans-serif;margin:0 0 2px}
 #tip .v{font:800 22px/1.1 "Red Hat Display",system-ui,sans-serif;color:#3b4fd8;margin:4px 0}
 #tip .m{color:#4a5378;font-size:12.5px}
@@ -258,8 +257,7 @@ B.addEventListener("focusout",()=>{if(!pinned&&!touch)hideSoon();});
 document.addEventListener("click",e=>{
   const c=e.target.closest(".c");
   if(!c){if(tip.classList.contains("show"))hide();return;}
-  if(!touch){if(shown(c)){hide();closed=c;}else show(c);return;}
-  if(pinned===c){hide();return;}
+  if(pinned===c){hide();closed=c;return;}
   B.querySelector(".pinned")?.classList.remove("pinned");show(c);pinned=c;c.classList.add("pinned");tip.classList.add("pin");
 });
 addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
