@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PCFR Cabo Verde: níveis e progressão</title>
-<meta name="version" content="1.7.1">
+<meta name="version" content="1.7.2">
 <meta name="claude:search" content="Mapa de calor da Tabela Única de Remuneração da Administração Pública de Cabo Verde: 10 grupos de enquadramento funcional por 10 níveis, com incrementos. Passar o rato numa célula mostra o salário-base e os requisitos para progredir na horizontal (créditos de desempenho) e na vertical (concurso). Grelha colorida em degradê azul-amarelo-vermelho sobre fundo azul-marinho, numa só vista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ footer a{color:var(--mute)}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes glow{50%{box-shadow:0 0 0 2px #fff,0 0 0 6px #ffffff33,0 6px 18px #0008}}
-.c{animation:pop .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--d)}
+.board.intro .c{animation:pop .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--d)}
 .c.on.pinned{animation:glow 1.8s ease-in-out infinite}
 .inc i{transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--d)}
 .rh{animation:rise .5s ease-out backwards;animation-delay:var(--d)}
@@ -132,7 +132,7 @@ aside .card:nth-child(1){animation-delay:.25s}aside .card:nth-child(2){animation
     </div>
     <div class="card cr">
       <span>Feito por <a href="https://github.com/badjuice">badjuice</a><span id="xl"></span></span>
-      <span class="ver" title="Histórico no CHANGELOG.md">v1.7.1 · 21/12/2026</span>
+      <span class="ver" title="Histórico no CHANGELOG.md">v1.7.2 · 21/12/2026</span>
     </div>
   </aside>
 </main>
@@ -220,6 +220,7 @@ for(let g=10;g>=1;g--){
   h+=`<div class="inc"><i style="width:${INC[g]/maxInc*52}px;--d:${(g-1)*40+400}ms"></i>+${fmt(INC[g])}</div>`;
 }
 B.innerHTML=h;
+B.classList.add("intro");setTimeout(()=>B.classList.remove("intro"),1500);
 function show(el){
   const g=+el.dataset.g,n=+el.dataset.n,v=val[g][n],hz=horiz(g,n);
   B.querySelectorAll(".c.on").forEach(x=>x.classList.remove("on"));el.classList.add("on");
